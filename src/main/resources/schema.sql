@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS rooms (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    number VARCHAR(20) NOT NULL UNIQUE,
+    type VARCHAR(50) NOT NULL,
+    description VARCHAR(255),
+    price_per_night DECIMAL(10,2) NOT NULL,
+    active BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE IF NOT EXISTS bookings (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    room_id BIGINT NOT NULL,
+    guest_name VARCHAR(255) NOT NULL,
+    guest_email VARCHAR(255) NOT NULL,
+    check_in DATE NOT NULL,
+    check_out DATE NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    CONSTRAINT fk_room FOREIGN KEY (room_id) REFERENCES rooms(id)
+);
